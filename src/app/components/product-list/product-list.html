@@ -1,0 +1,20 @@
+<div *ngFor="let product of products" style="margin-bottom: 20px;">
+  <h3>{{ product.name }}</h3>
+  <p>Price: ₹{{ product.price }}</p>
+
+  <label>Select color:</label>
+  <select [(ngModel)]="product.selectedColor">
+    <option value="">-- Choose --</option>
+    <option *ngFor="let color of product.colors" [value]="color">
+      {{ color }}
+    </option>
+  </select>
+
+  <br /><br />
+
+  <button (click)="addToCart(product)">
+    Add to Cart
+  </button>
+
+  <hr />
+</div>
