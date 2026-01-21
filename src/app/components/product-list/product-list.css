@@ -1,5 +1,6 @@
 .products-container {
   padding: 20px;
+  background-color: var(--dark-bg);
 }
 
 .cart-nav {
@@ -10,17 +11,18 @@
 .cart-btn {
   padding: 12px 24px;
   font-size: 16px;
-  background-color: #ff6b35;
-  color: white;
+  background-color: var(--deep-purple);
+  color: var(--white);
   border: none;
   border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .cart-btn:hover {
-  background-color: #ff5722;
+  background-color: var(--deep-purple-hover);
+  transform: translateY(-2px);
 }
 
 .products-grid {
@@ -31,17 +33,18 @@
 }
 
 .card {
-  border: 1px solid #ddd;
+  border: 2px solid var(--border-color);
   border-radius: 12px;
   padding: 20px;
-  background-color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--dark-secondary);
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+  border-color: var(--deep-purple);
 }
 
 .card img {
@@ -49,7 +52,7 @@
   height: 220px;
   object-fit: contain;
   margin-bottom: 15px;
-  background-color: #f5f5f5;
+  background-color: var(--dark-bg);
   border-radius: 8px;
   padding: 10px;
 }
@@ -57,12 +60,12 @@
 .card h3 {
   margin: 12px 0 8px 0;
   font-size: 20px;
-  color: #333;
+  color: var(--white);
 }
 
 .price {
   font-weight: bold;
-  color: #ff6b35;
+  color: var(--deep-purple);
   font-size: 18px;
   margin: 10px 0;
 }
@@ -71,38 +74,42 @@ label {
   display: block;
   margin: 15px 0 8px 0;
   font-weight: 500;
-  color: #555;
+  color: var(--text-light);
 }
 
 .color-select {
   width: 100%;
   padding: 10px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border-color);
   border-radius: 6px;
   font-size: 14px;
   cursor: pointer;
   margin-bottom: 15px;
+  background-color: var(--dark-secondary);
+  color: var(--text-light);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .color-select:focus {
   outline: none;
-  border-color: #ff6b35;
-  box-shadow: 0 0 4px rgba(255, 107, 53, 0.3);
+  border-color: var(--deep-purple);
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
 }
 
 .add-btn {
   width: 100%;
   padding: 12px;
   border: none;
-  background-color: #1976d2;
-  color: white;
+  background-color: var(--deep-purple);
+  color: var(--white);
   border-radius: 6px;
   cursor: pointer;
   font-weight: bold;
   font-size: 16px;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .add-btn:hover {
-  background-color: #125aa3;
+  background-color: var(--deep-purple-hover);
+  transform: translateY(-2px);
 }
