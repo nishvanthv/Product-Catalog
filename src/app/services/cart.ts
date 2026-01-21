@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { CartItem } from '../models/cart-item.model';
 
 @Injectable({
-  providedIn: 'root' // <--- This MUST be here to share data across pages
+  providedIn: 'root'
 })
 export class CartService {
   private items: CartItem[] = [];
@@ -22,5 +22,13 @@ export class CartService {
       this.items.push({ product, quantity: 1, selectedColor });
     }
     console.log('Cart updated:', this.items);
+  }
+
+  removeFromCart(item: CartItem): void {
+    const index = this.items.indexOf(item);
+    if (index > -1) {
+      this.items.splice(index, 1);
+      console.log('Item removed from cart:', this.items);
+    }
   }
 }

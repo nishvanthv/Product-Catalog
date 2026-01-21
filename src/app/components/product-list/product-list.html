@@ -1,20 +1,25 @@
-<div *ngFor="let product of products" style="margin-bottom: 20px;">
-  <h3>{{ product.name }}</h3>
-  <p>Price: ₹{{ product.price }}</p>
+<div class="products-container">
+  <div class="cart-nav">
+    <button class="cart-btn" [routerLink]="['/cart']">🛒 View Cart</button>
+  </div>
 
-  <label>Select color:</label>
-  <select [(ngModel)]="product.selectedColor">
-    <option value="">-- Choose --</option>
-    <option *ngFor="let color of product.colors" [value]="color">
-      {{ color }}
-    </option>
-  </select>
+  <div class="products-grid">
+    <div *ngFor="let product of products" class="card">
+      <img [src]="'/images/' + getImageName(product.name)" [alt]="product.name" />
+      <h3>{{ product.name }}</h3>
+      <p class="price">₹{{ product.price }}</p>
 
-  <br /><br />
+      <label>Select Color:</label>
+      <select [(ngModel)]="product.selectedColor" class="color-select">
+        <option value="">-- Choose --</option>
+        <option *ngFor="let color of product.colors" [value]="color">
+          {{ color }}
+        </option>
+      </select>
 
-  <button (click)="addToCart(product)">
-    Add to Cart
-  </button>
-
-  <hr />
+      <button (click)="addToCart(product)" class="add-btn">
+        Add to Cart
+      </button>
+    </div>
+  </div>
 </div>

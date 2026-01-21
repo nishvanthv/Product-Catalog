@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { CartService } from '../../services/cart';
 import { CartItem } from '../../models/cart-item.model';
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './cart.html',
   styleUrls: ['./cart.css']
 })
@@ -17,14 +18,12 @@ export class CartComponent implements OnInit {
   constructor(private cartService: CartService) {}
 
   ngOnInit(): void {
-    // 1. Get the items
+    this.loadCart();
+  }
+
+  loadCart(): void {
     this.cartItems = this.cartService.getCartItems();
-    
-    // 2. Calculate total immediately
     this.calculateTotal();
-    
-    // 3. Debug: See if data actually arrived
-    console.log('CartComponent loaded with items:', this.cartItems);
   }
 
   calculateTotal(): void {
@@ -32,5 +31,10 @@ export class CartComponent implements OnInit {
       (sum, item) => sum + (item.product.price * item.quantity),
       0
     );
+  }
+
+  removeFromCart(item: CartItem): void {
+    this.cartService.removeFromCart(item);
+    this.loadCart();
   }
 }
