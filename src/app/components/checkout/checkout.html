@@ -1,0 +1,132 @@
+<div class="checkout-container">
+  <!-- Toolbar -->
+  <mat-toolbar color="primary" class="toolbar">
+    <span>Checkout</span>
+    <span class="spacer"></span>
+    <button mat-icon-button (click)="cancel()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <div class="checkout-content">
+    <!-- Order Summary Section -->
+    <div class="order-summary">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Order Summary</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="summary-items">
+            <div *ngFor="let item of cartItems" class="summary-item">
+              <div class="item-details">
+                <span class="item-name">{{ item.product.name }} ({{ item.selectedColor }})</span>
+                <span class="item-qty">x{{ item.quantity }}</span>
+              </div>
+              <span class="item-price">₹{{ item.product.price * item.quantity }}</span>
+            </div>
+          </div>
+
+          <div class="summary-totals">
+            <div class="total-row">
+              <span>Subtotal:</span>
+              <span>₹{{ totalPrice }}</span>
+            </div>
+            <div class="total-row">
+              <span>Tax (18%):</span>
+              <span>₹{{ (totalPrice * 0.18) | number: '1.0-0' }}</span>
+            </div>
+            <div class="total-row grand-total">
+              <span>Grand Total:</span>
+              <span>₹{{ totalPrice + (totalPrice * 0.18) | number: '1.0-0' }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Checkout Form Section -->
+    <div class="checkout-form-section">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Delivery Information</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+          <form [formGroup]="checkoutForm">
+            <!-- Email -->
+            <mat-form-field class="full-width">
+              <mat-label>Email Address</mat-label>
+              <input matInput formControlName="email" type="email" placeholder="your@email.com">
+              <mat-error *ngIf="checkoutForm.get('email')?.invalid">
+                {{ getErrorMessage('email') }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Phone -->
+            <mat-form-field class="full-width">
+              <mat-label>Phone Number</mat-label>
+              <input matInput formControlName="phone" placeholder="1234567890">
+              <mat-error *ngIf="checkoutForm.get('phone')?.invalid">
+                {{ getErrorMessage('phone') }}
+              </mat-error>
+              <mat-hint>Enter 10-digit phone number</mat-hint>
+            </mat-form-field>
+
+            <!-- Address -->
+            <mat-form-field class="full-width">
+              <mat-label>Street Address</mat-label>
+              <textarea matInput formControlName="address" rows="3" placeholder="Your street address"></textarea>
+              <mat-error *ngIf="checkoutForm.get('address')?.invalid">
+                {{ getErrorMessage('address') }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- City and State Row -->
+            <div class="form-row">
+              <mat-form-field>
+                <mat-label>City</mat-label>
+                <input matInput formControlName="city" placeholder="City name">
+                <mat-error *ngIf="checkoutForm.get('city')?.invalid">
+                  {{ getErrorMessage('city') }}
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field>
+                <mat-label>State</mat-label>
+                <input matInput formControlName="state" placeholder="State">
+                <mat-error *ngIf="checkoutForm.get('state')?.invalid">
+                  {{ getErrorMessage('state') }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Zip Code -->
+            <mat-form-field class="full-width">
+              <mat-label>ZIP Code</mat-label>
+              <input matInput formControlName="zipCode" placeholder="000000">
+              <mat-error *ngIf="checkoutForm.get('zipCode')?.invalid">
+                {{ getErrorMessage('zipCode') }}
+              </mat-error>
+              <mat-hint>Enter 6-digit ZIP code</mat-hint>
+            </mat-form-field>
+          </form>
+        </mat-card-content>
+
+        <mat-card-actions>
+          <button mat-raised-button color="primary" 
+                  (click)="placeOrder()" 
+                  [disabled]="checkoutForm.invalid || isProcessing"
+                  class="full-width-button">
+            <mat-icon *ngIf="!isProcessing">check_circle</mat-icon>
+            <span *ngIf="isProcessing">Processing...</span>
+            <span *ngIf="!isProcessing">Place Order</span>
+          </button>
+          <button mat-stroked-button (click)="cancel()" [disabled]="isProcessing" class="full-width-button">
+            Cancel
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

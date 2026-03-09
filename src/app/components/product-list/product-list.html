@@ -1,25 +1,95 @@
 <div class="products-container">
-  <div class="cart-nav">
-    <button class="cart-btn" [routerLink]="['/cart']">🛒 View Cart</button>
+  <!-- Toolbar with filters -->
+  <mat-toolbar color="primary" class="toolbar">
+    <span>Product Catalog</span>
+    <span class="spacer"></span>
+    <a mat-icon-button [routerLink]="['/cart']" class="cart-button">
+      <mat-icon [matBadge]="cartService.getTotalItems()" matBadgeColor="accent" aria-hidden="false">
+        shopping_cart
+      </mat-icon>
+    </a>
+  </mat-toolbar>
+
+  <!-- Search and Filter Section -->
+  <div class="filters-section">
+    <mat-form-field class="search-field">
+      <mat-label>Search products</mat-label>
+      <input matInput [(ngModel)]="searchTerm" placeholder="Search by name...">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field class="category-field">
+      <mat-label>Category</mat-label>
+      <mat-select [(ngModel)]="selectedCategory">
+        <mat-option value="">All Categories</mat-option>
+        <mat-option *ngFor="let cat of categories" [value]="cat">
+          {{ cat }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
   </div>
 
-  <div class="products-grid">
-    <div *ngFor="let product of products" class="card">
-      <img [src]="'/images/' + getImageName(product.name)" [alt]="product.name" />
-      <h3>{{ product.name }}</h3>
-      <p class="price">₹{{ product.price }}</p>
+  <!-- Products Grid -->
+  <div *ngIf="(products | productFilter: searchTerm: selectedCategory).length > 0" class="products-grid">
+    <mat-card *ngFor="let product of products | productFilter: searchTerm: selectedCategory" class="product-card">
+      <mat-card-header>
+        <mat-card-title>{{ product.name }}</mat-card-title>
+        <mat-card-subtitle *ngIf="product.category">{{ product.category }}</mat-card-subtitle>
+      </mat-card-header>
 
-      <label>Select Color:</label>
-      <select [(ngModel)]="product.selectedColor" class="color-select">
-        <option value="">-- Choose --</option>
-        <option *ngFor="let color of product.colors" [value]="color">
-          {{ color }}
-        </option>
-      </select>
+      <img mat-card-image [src]="getImagePath(product)" [alt]="product.name" class="product-image">
 
-      <button (click)="addToCart(product)" class="add-btn">
-        Add to Cart
-      </button>
-    </div>
+      <mat-card-content>
+        <p *ngIf="product.description" class="description">{{ product.description }}</p>
+
+        <div class="rating" *ngIf="product.rating">
+          <span>⭐ {{ product.rating }}</span>
+        </div>
+
+        <div class="price-section">
+          <span class="price">₹{{ product.price }}</span>
+        </div>
+
+        <!-- Color Selection -->
+        <mat-form-field class="full-width">
+          <mat-label>Color</mat-label>
+          <mat-select [(ngModel)]="selectedColors[product.id]">
+            <mat-option value="">Select a color</mat-option>
+            <mat-option *ngFor="let color of product.colors" [value]="color">
+              {{ color }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Quantity Selection -->
+        <div class="quantity-selector">
+          <mat-label>Qty:</mat-label>
+          <button mat-icon-button (click)="decrementQuantity(product.id)">
+            <mat-icon>remove</mat-icon>
+          </button>
+          <input
+            matInput
+            type="number"
+            [(ngModel)]="quantities[product.id]"
+            (ngModelChange)="initializeQuantity(product.id)"
+            min="1"
+            class="qty-input">
+          <button mat-icon-button (click)="incrementQuantity(product.id)">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-raised-button color="accent" (click)="addToCart(product)" class="add-to-cart-btn">
+          <mat-icon>add_shopping_cart</mat-icon>
+          Add to Cart
+        </button>
+      </mat-card-actions>
+    </mat-card>
   </div>
+
+  <!-- No Products Message -->
+  <div *ngIf="(products | productFilter: searchTerm: selectedCategory).length === 0" class="no-products">
+    <p>No products found matching your criteria</p>
 </div>

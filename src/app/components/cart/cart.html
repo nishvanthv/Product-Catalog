@@ -1,43 +1,139 @@
 <div class="cart-container">
-  <div class="cart-header">
-    <h1>Shopping Cart</h1>
-    <a routerLink="/products" class="back-btn">← Back to Products</a>
-  </div>
+  <!-- Toolbar -->
+  <mat-toolbar color="primary" class="toolbar">
+    <span>Shopping Cart</span>
+    <span class="spacer"></span>
+    <button mat-icon-button (click)="continueShopping()">
+      <mat-icon>shopping_bag</mat-icon>
+    </button>
+  </mat-toolbar>
 
+  <!-- Empty Cart Message -->
   <div *ngIf="cartItems.length === 0" class="empty-cart">
-    <p>Your cart is empty</p>
-    <a routerLink="/products" class="continue-shopping">Continue Shopping</a>
-  </div>
-
-  <div *ngIf="cartItems.length > 0" class="cart-content">
-    <table class="cart-table">
-      <thead>
-        <tr>
-          <th>Product</th>
-          <th>Color</th>
-          <th>Price</th>
-          <th>Quantity</th>
-          <th>Total</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let item of cartItems" class="cart-row">
-          <td>{{ item.product.name }}</td>
-          <td>{{ item.selectedColor }}</td>
-          <td>₹{{ item.product.price }}</td>
-          <td>{{ item.quantity }}</td>
-          <td>₹{{ item.product.price * item.quantity }}</td>
-          <td>
-            <button (click)="removeFromCart(item)" class="remove-btn">Remove</button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="cart-summary">
-      <h2>Total: ₹{{ totalPrice }}</h2>
-      <button class="checkout-btn">Proceed to Checkout</button>
+    <div class="empty-cart-content">
+      <mat-icon class="empty-icon">shopping_cart</mat-icon>
+      <h2>Your Cart is Empty</h2>
+      <p>Add some products to get started!</p>
+      <button mat-raised-button color="primary" (click)="continueShopping()">
+        Continue Shopping
+      </button>
     </div>
   </div>
+
+  <!-- Cart Content -->
+  <div *ngIf="cartItems.length > 0" class="cart-content">
+    <!-- Cart Table -->
+    <div class="table-wrapper">
+      <table mat-table [dataSource]="cartItems" class="cart-table">
+        <!-- Image Column -->
+        <ng-container matColumnDef="image">
+          <th mat-header-cell>Image</th>
+          <td mat-cell *matCellDef="let item">
+            <img [src]="'assets/images/' + item.product.image" 
+                 [alt]="item.product.name" 
+                 class="product-thumbnail">
+          </td>
+        </ng-container>
+
+        <!-- Name Column -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell>Product</th>
+          <td mat-cell *matCellDef="let item">
+            <span class="product-name">{{ item.product.name }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Color Column -->
+        <ng-container matColumnDef="color">
+          <th mat-header-cell>Color</th>
+          <td mat-cell *matCellDef="let item">
+            <span class="color-badge">{{ item.selectedColor }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Price Column -->
+        <ng-container matColumnDef="price">
+          <th mat-header-cell>Price</th>
+          <td mat-cell *matCellDef="let item">
+            ₹{{ item.product.price }}
+          </td>
+        </ng-container>
+
+        <!-- Quantity Column -->
+        <ng-container matColumnDef="quantity">
+          <th mat-header-cell>Quantity</th>
+          <td mat-cell *matCellDef="let item" class="quantity-cell">
+            <button mat-icon-button (click)="decrementQuantity(item)" [disabled]="item.quantity <= 1">
+              <mat-icon>remove</mat-icon>
+            </button>
+            <input matInput type="number" [(ngModel)]="item.quantity" min="1" class="qty-input">
+            <button mat-icon-button (click)="incrementQuantity(item)">
+              <mat-icon>add</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <!-- Subtotal Column -->
+        <ng-container matColumnDef="subtotal">
+          <th mat-header-cell>Subtotal</th>
+          <td mat-cell *matCellDef="let item">
+            <strong>₹{{ item.product.price * item.quantity }}</strong>
+          </td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell>Actions</th>
+          <td mat-cell *matCellDef="let item">
+            <button mat-icon-button color="warn" (click)="removeFromCart(item)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <!-- Table Header and Rows -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="cart-row"></tr>
+      </table>
+    </div>
+
+    <!-- Cart Summary Card -->
+    <mat-card class="summary-card">
+      <mat-card-header>
+        <mat-card-title>Order Summary</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="summary-row">
+          <span>Subtotal ({{ cartItems.length }} item{{ cartItems.length > 1 ? 's' : '' }})</span>
+          <span>₹{{ totalPrice }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>Free</span>
+        </div>
+        <div class="summary-row">
+          <span>Tax</span>
+          <span>₹{{ (totalPrice * 0.18) | number: '1.0-0' }}</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span class="total-amount">₹{{ totalPrice + (totalPrice * 0.18) | number: '1.0-0' }}</span>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-raised-button color="primary" (click)="proceedToCheckout()" class="checkout-btn">
+          <mat-icon>payment</mat-icon>
+          Proceed to Checkout
+        </button>
+        <button mat-stroked-button (click)="continueShopping()">
+          Continue Shopping
+        </button>
+        <button mat-stroked-button color="warn" (click)="clearCart()">
+          <mat-icon>clear_all</mat-icon>
+          Clear Cart
+        </button>
+      </mat-card-actions>
+    </mat-card>
 </div>

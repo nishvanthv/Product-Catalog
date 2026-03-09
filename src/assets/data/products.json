@@ -1,0 +1,104 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Laptop Pro 15",
+      "category": "Electronics",
+      "price": 55000,
+      "colors": ["Silver", "Black", "Space Gray"],
+      "description": "High-performance laptop with Intel i7 processor, 16GB RAM, 512GB SSD",
+      "image": "laptop.jpg",
+      "rating": 4.5
+    },
+    {
+      "id": 2,
+      "name": "Wireless Headphones",
+      "category": "Audio",
+      "price": 2000,
+      "colors": ["Black", "White", "Blue"],
+      "description": "Premium wireless headphones with noise cancellation and 30-hour battery",
+      "image": "headphones.jpg",
+      "rating": 4.2
+    },
+    {
+      "id": 3,
+      "name": "Smartphone X",
+      "category": "Electronics",
+      "price": 45000,
+      "colors": ["Midnight", "Silver", "Gold"],
+      "description": "Latest flagship smartphone with 108MP camera and 120Hz display",
+      "image": "phone.jpg",
+      "rating": 4.7
+    },
+    {
+      "id": 4,
+      "name": "USB-C Cable",
+      "category": "Accessories",
+      "price": 500,
+      "colors": ["Black", "White"],
+      "description": "Fast charging USB-C cable compatible with most modern devices",
+      "image": "cable.png",
+      "rating": 4.0
+    },
+    {
+      "id": 5,
+      "name": "Portable Charger",
+      "category": "Accessories",
+      "price": 3500,
+      "colors": ["Black", "White", "Red"],
+      "description": "20000mAh power bank with fast charging support and compact design",
+      "image": "charger.jpg",
+      "rating": 4.3
+    },
+    {
+      "id": 6,
+      "name": "Mechanical Keyboard",
+      "category": "Accessories",
+      "price": 8000,
+      "colors": ["Black", "White", "RGB"],
+      "description": "RGB mechanical keyboard with cherry MX switches and aluminum frame",
+      "image": "keyboard.jpg",
+      "rating": 4.6
+    },
+    {
+      "id": 7,
+      "name": "Wireless Mouse",
+      "category": "Accessories",
+      "price": 1500,
+      "colors": ["Black", "White", "Gray"],
+      "description": "Ergonomic wireless mouse with 2.4GHz receiver and 18-month battery",
+      "image": "mouse.jpg",
+      "rating": 4.1
+    },
+    {
+      "id": 8,
+      "name": "Monitor 27 Inch 4K",
+      "category": "Electronics",
+      "price": 25000,
+      "colors": ["Black"],
+      "description": "4K IPS monitor with 99% sRGB color accuracy and USB-C connectivity",
+      "image": "monitor.jpg",
+      "rating": 4.4
+    },
+    {
+      "id": 9,
+      "name": "Tablet Pro",
+      "category": "Electronics",
+      "price": 35000,
+      "colors": ["Silver", "Gray"],
+      "description": "11-inch tablet with M1 chip, ProMotion display, and Magic Keyboard",
+      "image": "tablet.jpg",
+      "rating": 4.5
+    },
+    {
+      "id": 10,
+      "name": "Laptop Stand",
+      "category": "Accessories",
+      "price": 2500,
+      "colors": ["Silver", "Gray", "Black"],
+      "description": "Adjustable aluminum laptop stand for desk organization and ergonomics",
+      "image": "stand.jpg",
+      "rating": 4.2
+    }
+  ]
+}

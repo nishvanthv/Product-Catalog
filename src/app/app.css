@@ -1,13 +1,58 @@
-/* App Component Styling */
+/* Global app styles */
 :host {
   display: block;
-  background-color: var(--dark-bg);
+  font-family: 'Roboto', sans-serif;
+  min-height: 100vh;
+  background-color: var(--primary-bg);
+  color: var(--text-color);
 }
 
-h1 {
-  text-align: center;
-  color: var(--white);
-  font-size: 2.5em;
-  margin: 30px 0 20px 0;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+/* Material theme primary color */
+:root {
+  --primary-color: #7b1fa2;
+  --accent-color: #ff4081;
+  --warn-color: #f44336;
+  --success-color: #4caf50;
+}
+
+/* Link styles */
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Button reset */
+button {
+  font-family: inherit;
+}
+
+/* Input base styling */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
 }

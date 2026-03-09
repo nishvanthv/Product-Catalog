@@ -1,45 +1,148 @@
-/* Color Palette Variables */
+/* Angular Material Theme */
+@import '@angular/material/prebuilt-themes/deeppurple-amber.css';
+
+/* CSS Custom Properties */
 :root {
-  --dark-bg: #1a1a2e;
-  --dark-secondary: #16213e;
-  --deep-purple: #7c3aed;
-  --deep-purple-hover: #6d28d9;
+  --primary-bg: #4a148c; /* Deep purple background */
+  --secondary-bg: #6a1b9a; /* Lighter purple for accents */
+  --text-color: #ffffff; /* White text */
+  --text-secondary: #e1bee7; /* Light purple text for secondary content */
+  --text-light: #e1bee7; /* Light purple for secondary text */
+  --card-bg: #5e35b1; /* Purple cards */
+  --dark-bg: #4a148c; /* Dark purple background */
+  --dark-secondary: #6a1b9a; /* Secondary purple */
+  --border-color: #7b1fa2;
+  --hover-color: #8e24aa;
+  --deep-purple: #7b1fa2;
+  --deep-purple-hover: #8e24aa;
   --white: #ffffff;
-  --text-light: #f0f0f0;
-  --text-secondary: #b0b0b0;
-  --border-color: #2d3561;
 }
 
 /* Global Styles */
-body {
-  background-color: var(--dark-bg);
-  color: var(--text-light);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+* {
   margin: 0;
   padding: 0;
-  transition: background-color 0.3s ease;
+  box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+html,
+body {
+  height: 100%;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  color: var(--white);
+body {
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-color);
+  background-color: var(--primary-bg);
+  margin: 0;
+  padding: 0;
 }
 
-hr {
-  border: none;
-  border-top: 2px solid var(--border-color);
-  margin: 20px 0;
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 500;
+  letter-spacing: 0.0125em;
 }
 
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+/* Links */
 a {
-  color: var(--deep-purple);
+  color: #3f51b5;
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 a:hover {
-  color: var(--deep-purple-hover);
+  color: #303f9f;
+  text-decoration: underline;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Remove default form styling */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Buttons reset */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Horizontal rule */
+hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 16px 0;
+}
+
+/* Responsive text scaling */
+@media (max-width: 600px) {
+  body {
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  h3 {
+    font-size: 1rem;
+  }
+}
+
+/* Loading and transitions */
+.mat-spinner {
+  margin: auto;
+}
+
+/* Material form field adjustments */
+.mat-form-field {
+  width: 100%;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background-color: white;
+  }
+
+  a {
+    text-decoration: underline;
+  }
 }
